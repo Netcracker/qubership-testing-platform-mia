@@ -72,7 +72,7 @@ jobs:
           path: 'qubership-testing-platform-helm-hook-helper'
 
       - name: Postgres up
-        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/postgres_for_build@main
+        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/postgres_for_build@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
         with:
           postgresql_user: mia
           postgresql_password: mia
@@ -80,17 +80,17 @@ jobs:
           postgresql_admin_password: postgres
 
       - name: Mongo up
-        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/mongo_for_build@main
+        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/mongo_for_build@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
         with:
           mongo_user: root
           mongo_password: root
           mongo_db: admin
 
       - name: Cassandra up
-        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/cassandra_for_build@main
+        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/cassandra_for_build@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
 
       - name: SSH up
-        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/ssh_for_build@main
+        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/ssh_for_build@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
 
       - name: "Build and Publish current SNAPSHOT (dry run)"
         uses: netcracker/qubership-workflow-hub/actions/maven-release@cdfcd0a8abd7ba80d7a04a4e9debfb4e24995f1a # v3.0.1
@@ -123,7 +123,7 @@ jobs:
           path: 'qubership-testing-platform-helm-hook-helper'
 
       - name: Postgres up
-        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/postgres_for_build@main
+        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/postgres_for_build@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
         with:
           postgresql_user: mia
           postgresql_password: mia
@@ -131,17 +131,17 @@ jobs:
           postgresql_admin_password: postgres
 
       - name: Mongo up
-        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/mongo_for_build@main
+        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/mongo_for_build@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
         with:
           mongo_user: root
           mongo_password: root
           mongo_db: admin
 
       - name: Cassandra up
-        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/cassandra_for_build@main
+        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/cassandra_for_build@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
 
       - name: SSH up
-        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/ssh_for_build@main
+        uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/actions/databases/ssh_for_build@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
 
       - name: "Prepare app token"
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -248,7 +248,7 @@ jobs:
   run-tests:
     needs: [ docker-build ]
     if: ${{ needs.docker-build.result == 'success' }}
-    uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/workflows/deploy-run-tests.yaml@main
+    uses: netcracker/qubership-testing-platform-helm-hook-helper/.github/workflows/deploy-run-tests.yaml@6fb3df6b6a5e8733150e58452899f0c68b3f8f81 # main
     with:
       repository_name: ${{ github.event.repository.name }}
       service_name: 'atp-mia'
